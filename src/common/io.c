@@ -182,7 +182,7 @@ void input_str(void)
 
     check_data_file();
 
-    start_buffer();
+    start_buffer((_param)0);
     if (data_file == stdin) {
 	if (opt_batchmode)
 	    print_warning("Undefined data in batchmode. Using empty string");
@@ -192,6 +192,6 @@ void input_str(void)
 	}
     } else
 	while ((c = getc(data_file)) && c != EOF && c != '\n' && c != '\r') add_char(c);
-    PSH(get_buffer());
+    PSH(get_buffer((_param)0));
     if (s) free(s);
 }

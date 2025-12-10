@@ -154,7 +154,7 @@ void gosub_addr(_param p)
     itable.cur = itable.tbl + p.addr - 1;
 }
 
-void go_back(void)
+void go_back(_param p)
 {
     itable.cur = pop_addr();
 }
@@ -164,7 +164,7 @@ void jump_if_zero(_param p)
     if (pop_param().addr == 0) itable.cur = itable.tbl + p.addr - 1;
 }
 
-void stop(void)
+void stop(_param p)
 {
     itable.cur = itable.last;
 }
@@ -184,7 +184,7 @@ void set_cur_file(_param p)
 }
 
 #ifdef __debug__
-void echo_itable(void)
+void echo_itable(_param p)
 {
     static int i = 0;
     _instr* ins;
@@ -206,7 +206,7 @@ void echo_itable(void)
 }
 #endif
 
-void exec_itable(void)
+void exec_itable(_param p)
 {
 #ifdef __debug__
     echo_itable();
@@ -215,7 +215,7 @@ void exec_itable(void)
 	(itable.cur->func)(itable.cur->param);
 }
 
-void reset_instr_table(void)
+void reset_instr_table(_param p)
 {
     itable.last = itable.tbl;
 }
@@ -233,7 +233,7 @@ _mpages mem;
 
 #define PAGE_SIZE	(16384 - sizeof(void *))
 
-void init_memory(void)
+void init_memory(_param p)
 {
     mem.first = malloc(PAGE_SIZE);
     check_ptr(mem.first);
@@ -262,7 +262,7 @@ void *allocate(int size)
     return addr;
 }
 
-void reset_memory(void)
+void reset_memory(_param p)
 {
     mem.cur = mem.start;
     mem.first = (void *)mem.start;
@@ -276,13 +276,13 @@ void init_stack_machine(void)
     init_param_stack();
     init_return_stack();
     init_instr_table();
-    init_memory();
+    init_memory((_param)0);
 }
 
-void reset_stack_machine(void)
+void reset_stack_machine(_param p)
 {
     reset_param_stack();
     reset_return_stack();
-    reset_instr_table();
-    reset_memory();
+    reset_instr_table((_param)0);
+    reset_memory((_param)0);
 }

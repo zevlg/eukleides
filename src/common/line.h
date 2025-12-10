@@ -17,46 +17,46 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-void create_line_with_argument(void);
+void create_line_with_argument(_param p);
 
-void create_line_with_points(void);
+void create_line_with_points(_param p);
 
-void create_line_with_vector(void);
+void create_line_with_vector(_param p);
 
-void create_line_with_segment(void);
+void create_line_with_segment(_param p);
 
-void create_tangent_to_circle(void);
+void create_tangent_to_circle(_param p);
 
-void create_tangent_to_conic(void);
+void create_tangent_to_conic(_param p);
 
-void create_parallel_to_line(void);
+void create_parallel_to_line(_param p);
 
-void create_parallel_to_segment(void);
+void create_parallel_to_segment(_param p);
 
-void create_perpendicular_to_line(void);
+void create_perpendicular_to_line(_param p);
 
-void create_perpendicular_to_segment(void);
+void create_perpendicular_to_segment(_param p);
 
-void create_perpendicular_bisector(void);
+void create_perpendicular_bisector(_param p);
 
-void create_angle_bisector(void);
+void create_angle_bisector(_param p);
 
-void create_lines_bisector(void);
+void create_lines_bisector(_param p);
 
-void create_altitude(void);
+void create_altitude(_param p);
 
-void create_median(void);
+void create_median(_param p);
 
-void translate_line(void);
+void translate_line(_param p);
 
-void reflect_line(void);
+void reflect_line(_param p);
 
-void symetric_line(void);
+void symetric_line(_param p);
 
-void rotate_line(void);
+void rotate_line(_param p);
 
-void homothetic_line(void);
+void homothetic_line(_param p);
 
-void point_line_distance(void);
+void point_line_distance(_param p);
 
-void line_argument(void);
+void line_argument(_param p);

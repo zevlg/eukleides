@@ -17,92 +17,92 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-void not(void);
+void not(_param p);
 
-void and(void);
+void and(_param p);
 
-void or(void);
+void or(_param p);
 
-void ternary(void);
+void ternary(_param p);
 
-void num_eq(void);
+void num_eq(_param p);
 
-void num_neq(void);
+void num_neq(_param p);
 
-void num_lt(void);
+void num_lt(_param p);
 
-void num_leq(void);
+void num_leq(_param p);
 
-void num_gt(void);
+void num_gt(_param p);
 
-void num_geq(void);
+void num_geq(_param p);
 
-void pnt_eq(void);
+void pnt_eq(_param p);
 
-void pnt_neq(void);
+void pnt_neq(_param p);
 
-void collinear_points(void);
+void collinear_points(_param p);
 
-void vec_eq(void);
+void vec_eq(_param p);
 
-void vec_neq(void);
+void vec_neq(_param p);
 
-void collinear_vectors(void);
+void collinear_vectors(_param p);
 
-void set_eq(void);
+void set_eq(_param p);
 
-void set_neq(void);
+void set_neq(_param p);
 
-void is_empty(void);
+void is_empty(_param p);
 
-void on_path(void);
+void on_path(_param p);
 
-void in_set(void);
+void in_set(_param p);
 
-void lin_eq(void);
+void lin_eq(_param p);
 
-void lin_neq(void);
+void lin_neq(_param p);
 
-void on_line(void);
+void on_line(_param p);
 
-void parallel_lines(void);
+void parallel_lines(_param p);
 
-void perpendicular_lines(void);
+void perpendicular_lines(_param p);
 
-void cir_eq(void);
+void cir_eq(_param p);
 
-void cir_neq(void);
+void cir_neq(_param p);
 
-void on_circle(void);
+void on_circle(_param p);
 
-void con_eq(void);
+void con_eq(_param p);
 
-void con_neq(void);
+void con_neq(_param p);
 
-void on_conic(void);
+void on_conic(_param p);
 
-void is_ellipse(void);
+void is_ellipse(_param p);
 
-void is_hyperbola(void);
+void is_hyperbola(_param p);
 
-void is_parabola(void);
+void is_parabola(_param p);
 
-void is_isosceles(void);
+void is_isosceles(_param p);
 
-void is_equilateral(void);
+void is_equilateral(_param p);
 
-void is_right(void);
+void is_right(_param p);
 
-void is_parallelogram(void);
+void is_parallelogram(_param p);
 
-void is_rectangle(void);
+void is_rectangle(_param p);
 
-void is_square(void);
+void is_square(_param p);
 
-void eps_output(void);
+void eps_output(_param p);
 
-void pstricks_output(void);
+void pstricks_output(_param p);
 
-void display_output(void);
+void display_output(_param p);
 
-void for_test(void);
+void for_test(_param p);

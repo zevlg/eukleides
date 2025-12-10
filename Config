@@ -2,7 +2,7 @@
 # Copyright (c) Christian Obrecht 2004-2010
 
 # Installation prefix
-PREFIX=/usr/local
+PREFIX=$(DESTDIR)/usr
 
 BINARIES = eukleides euktopst
 
@@ -12,7 +12,7 @@ BINARIES = eukleides euktopst
 
 # Documentation
 # Alternative targets are 'pdf' and 'html'.
-DOC = info
+DOC = info html
 
 # Preferred HTML output
 # Comment this out for single HTML file.

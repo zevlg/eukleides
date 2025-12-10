@@ -6,12 +6,12 @@
 
 % ------------------------------------------------------------------------------
 
-\def\LaTeX{L\kern-.34em\raise.49ex\hbox{\sevenrm A}\kern-.18em\TeX}
-\def\mdeg{$^\circ$}
+\def\LaTeX@{L\kern-.34em\raise.49ex\hbox@{\sevenrm A@}\kern-.18em\TeX@}
+\def\mdeg@{$^\circ$@}
 \font\degfont=cmtt8
-\def\deg{\raise.7ex\hbox{\degfont o}}
-\def\exm#1{\noindent{\textit Example:}\quad{\texttt #1}}
-\def\exmp{\noindent{\textit Example:}}
+\def\deg@{\raise.7ex\hbox@{\degfont o@}@}
+\def\exm#1@{\noindent@{\textit Example:@}\quad@{\texttt #1@}@}
+\def\exmp@{\noindent@{\textit Example:@}@}
 
 % ------------------------------------------------------------------------------
 
@@ -172,7 +172,7 @@ there is no backwards compatibility.
 
 Eukleides is a computer language devoted to elementary plane geometry. It aims
 to be a fairly comprehensive system to create geometric figures, either static
-or dynamic. It allows to handle basic types of data: numbers and strings, as
+or dynamic. It allows one to handle basic types of data: numbers and strings, as
 well as geometric types of data: points, vectors, sets (of points), lines,
 circles, and conics.
 
@@ -1560,7 +1560,7 @@ end
 @end example
 
 @findex stop
-Using the @code{stop} command within a conditional statement allows to abort the
+Using the @code{stop} command within a conditional statement allows one to abort the
 execution of a script when some condition is met.
 
 @subheading Boolean operators
@@ -1860,7 +1860,7 @@ present, only the last one is taken into account.
 
 @subheading Animation
 
-With @command{eukleides}, the @w{@code{--animate}} option allows to generate
+With @command{eukleides}, the @w{@code{--animate}} option allows one to generate
 PostScript files containing several pages which may be converted into animated
 GIFs (using ImageMagik's @command{convert} for instance). The parameter for this
 option consists in a single letter followed by an integer number (without
@@ -1974,7 +1974,7 @@ using @command{latex}.
 @cindex localized keywords
 
 Localized versions of the keywords are available (currently German and French).
-The @w{@code{--locale}} option allows to specify the desired locale. With no
+The @w{@code{--locale}} option allows one to specify the desired locale. With no
 argument given, the current locale is set to the value of the LANG environment
 variable. Otherwise the argument has to be a valid locale identifier, e.g.
 @code{fr_FR} or @code{fr_FR.utf8}, depending on the default charmap.

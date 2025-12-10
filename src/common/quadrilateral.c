@@ -26,9 +26,9 @@
 
 #define STO(addr) (POP(_symbol))->content->value.point = (addr)
 
-double l, m, x, y, u, v;
+static double l, m, x, y, u, v;
 
-_point *A, *B, *C, *D;
+static _point *A, *B, *C, *D;
 
 void assign(int p, int s)
 {
