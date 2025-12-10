@@ -104,7 +104,7 @@ void resize_buffer_stack(void)
     stk.end = stk.first + 2*size;
 }
 
-void init_string(void)
+void init_string(_param p)
 {
     init_string_table();
     init_buffer_stack();
@@ -114,7 +114,7 @@ void init_string(void)
 
 #define BUF_INIT_SIZE	128
 
-void start_buffer(void)
+void start_buffer(_param p)
 {
     stk.last++;
     stk.last->buf = (char *)malloc(BUF_INIT_SIZE);
@@ -164,7 +164,7 @@ void add_special_char(char c)
     add_char(get_special_char(c));
 }
 
-char *get_buffer(void)
+char *get_buffer(_param p)
 {
     char *val;
 
@@ -177,7 +177,7 @@ char *get_buffer(void)
 
 	/* String functions */
 
-void extract_substring(void)
+void extract_substring(_param p)
 {
     char *s;
     double a, b;
@@ -189,19 +189,19 @@ void extract_substring(void)
     i = (int)a;
     j = (int)b;
     if (a < 0 || b < a || j >= strlen(s)) runtime_error(_("invalid indices"));
-    start_buffer();
+    start_buffer((_param)0);
     add_string(s + i, j - i + 1);
-    PSH(get_buffer());
+    PSH(get_buffer((_param)0));
 }
 
-void start_string(void)
+void start_string(_param p)
 {
-    start_buffer();
+  start_buffer((_param)0);
 }
 
 char tmp[31];
 
-void cat_num(void)
+void cat_num(_param p)
 {
     double x;
 
@@ -209,7 +209,7 @@ void cat_num(void)
     add_string(tmp, snprintf(tmp, 14, "%g", fabs(x) < EPSILON ? 0 : x));
 }
 
-void cat_pnt(void)
+void cat_pnt(_param p)
 {
     _point *A;
 
@@ -221,7 +221,7 @@ void cat_pnt(void)
 #endif 
 }
 
-void cat_set(void)
+void cat_set(_param p)
 {
     _set *s;
 
@@ -242,7 +242,7 @@ void cat_set(void)
     }
 }
 
-void cat_str(void)
+void cat_str(_param p)
 {
     char *s;
 
@@ -250,22 +250,22 @@ void cat_str(void)
     add_string(s, strlen(s));
 }
 
-void get_string(void)
+void get_string(_param p)
 {
-    PSH(get_buffer());
+  PSH(get_buffer((_param)0));
 }
 
-void str_eq(void)
+void str_eq(_param p)
 {
     PSHn(strcmp(POPs, POPs) == 0);
 }
 
-void str_neq(void)
+void str_neq(_param p)
 {
     PSHn(strcmp(POPs, POPs) != 0);
 }
 
-void str_length(void)
+void str_length(_param p)
 {
     PSHn((double)strlen(POPs));
 }

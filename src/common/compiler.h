@@ -25,7 +25,7 @@ void add_instr(const char* inst, int arg, void (*f)(), _param p);
 
 #else
 
-void add_instr(void (*f)(), _param p);
+void add_instr(void (*f)(_param p), _param p);
 
 #define instruction(arg, fct, param) add_instr(fct, param)
 

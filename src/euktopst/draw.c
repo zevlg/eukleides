@@ -74,11 +74,11 @@ void draw_point(void)
     _point *A;
 
     A = POP(_point);
-    check_color();
-    check_shape();
-    check_dotsize();
+    check_color((_param)0);
+    check_shape((_param)0);
+    check_dotsize((_param)0);
     fprintf(output_file, "\\psdots");
-    put_local();
+    put_local((_param)0);
     fprintf(output_file, "(%.4f,%.4f)\n", A->x, A->y);
 }
 
@@ -89,10 +89,10 @@ void draw_vector(void)
 
     A = POP(_point);
     v = POP(_vector);
-    check_path_settings();
-    check_arrowsize();
+    check_path_settings((_param)0);
+    check_arrowsize((_param)0);
     fprintf(output_file, "\\psline");
-    put_local();
+    put_local((_param)0);
     fprintf(output_file, "{->}(%.4f,%.4f)(%.4f,%.4f)\n",
 	    A->x, A->y, A->x + v->x, A->y + v->y);
 }
@@ -127,10 +127,10 @@ void draw_path(void)
 
     s = POP(_set);
     if (s == NULL || s->next == NULL) return;
-    check_path_settings();
-    check_arrowsize();
+    check_path_settings((_param)0);
+    check_arrowsize((_param)0);
     fprintf(output_file, "\\psline");
-    put_local();
+    put_local((_param)0);
     put_arrows();
     put_set(s);
 }
@@ -141,9 +141,9 @@ void draw_polygon(void)
 
     s = POP(_set);
     if (s == NULL) return;
-    check_path_settings();
+    check_path_settings((_param)0);
     fprintf(output_file, "\\pspolygon");
-    put_local();
+    put_local((_param)0);
     put_set(s);
 }
 
@@ -153,9 +153,9 @@ void fill_polygon(void)
 
     s = POP(_set);
     if (s == NULL) return;
-    check_color();
+    check_color((_param)0);
     fprintf(output_file, "\\pspolygon*");
-    put_local();
+    put_local((_param)0);
     put_set(s);
 }
 
@@ -167,7 +167,7 @@ void hatch_polygon(void)
     s = POP(_set);
     if (s == NULL) return;
     fprintf(output_file, "\\pspolygon");
-    put_local();
+    put_local((_param)0);
     put_set(s);
 }
 
@@ -179,7 +179,7 @@ void draw_line(void)
     _line * l;
 
     l = POP(_line);
-    check_path_settings();
+    check_path_settings((_param)0);
     if (local_part == HALF) {
 	if ((local_dir == FORTH && (l->a > -90 && l->a <= 90))
 	    || (local_dir == BACK && (l->a <= -90 || l->a > 90))) m_x = l->x;
@@ -231,7 +231,7 @@ void draw_line(void)
     }
     if (i == 2) {
 	fprintf(output_file, "\\psline");
-	put_local();
+	put_local((_param)0);
 	fprintf(output_file, "{c-c}(%.4f,%.4f)(%.4f,%.4f)\n",
 		x[0], y[0], x[1], y[1]);
     }
@@ -242,9 +242,9 @@ void draw_circle(void)
     _circle* c;
 
     c = POP(_circle);
-    check_path_settings();
+    check_path_settings((_param)0);
     fprintf(output_file, "\\pscircle");
-    put_local();
+    put_local((_param)0);
     fprintf(output_file, "(%.4f,%.4f){%.4f}\n", c->x, c->y, c->r);
 }
 
@@ -256,10 +256,10 @@ void draw_arc(void)
     v = POPn;
     u = POPn;
     c = POP(_circle);
-    check_path_settings();
-    check_arrowsize();
+    check_path_settings((_param)0);
+    check_arrowsize((_param)0);
     fprintf(output_file, "\\psarc");
-    put_local();
+    put_local((_param)0);
     put_arrows();
     fprintf(output_file, "\n(%.4f,%.4f){%.4f}{%.4f}{%.4f}\n",
 	    c->x, c->y, c->r, u, v);
@@ -270,9 +270,9 @@ void fill_circle(void)
     _circle* c;
 
     c = POP(_circle);
-    check_color();
+    check_color((_param)0);
     fprintf(output_file, "\\pscircle*");
-    put_local();
+    put_local((_param)0);
     fprintf(output_file, "(%.4f,%.4f){%.4f}\n", c->x, c->y, c->r);
 }
 
@@ -283,7 +283,7 @@ void hatch_circle(void)
     check_hatch(POPn);
     c = POP(_circle);
     fprintf(output_file, "\\pscircle");
-    put_local();
+    put_local((_param)0);
     fprintf(output_file, "(%.4f,%.4f){%.4f}\n", c->x, c->y, c->r);
 }
 
@@ -312,9 +312,9 @@ void draw_parabolic_arc(double x0, double y0, double p, double f, double g,
     e = Acos(p/get_max(x0, y0) - 1);
     if (f < -e) f = -e;
     if (g > e) g = e;
-    check_path_settings();
+    check_path_settings((_param)0);
     fprintf(output_file, "\\pspolygon");
-    put_local();
+    put_local((_param)0);
     for (t = f, n = 0; t <= g; t += local_step, n++) {
 	parametric_parabola(&x, &y, t, x0, y0, p, c, s);
 	if (n % 4 == 0) fputc('\n', output_file);
@@ -329,9 +329,9 @@ void draw_elliptic_arc(double x0, double y0, double a, double b,
     double x, y, t;
     int n;
 
-    check_path_settings();
+    check_path_settings((_param)0);
     fprintf(output_file, "\\pspolygon");
-    put_local();
+    put_local((_param)0);
     for (t = f, n = 0; t <= g; t += local_step, n++) {
 	parametric_ellipse(&x, &y, t, x0, y0, a, b, c, s);
 	if (n % 4 == 0) fputc('\n', output_file);
@@ -348,9 +348,9 @@ void draw_branch(double i, double j, double x0, double y0, double a, double b,
 
     if (f > i) i = f;
     if (g < j) j = g;
-    check_path_settings();
+    check_path_settings((_param)0);
     fprintf(output_file, "\\pspolygon");
-    put_local();
+    put_local((_param)0);
     for (t = i, n = 0; t <= j; t += local_step, n++) {
 	parametric_hyperbola(&x, &y, t, x0, y0, a, b, c, s);
 	if (n % 4 == 0) fputc('\n', output_file);
@@ -423,7 +423,7 @@ void draw_string(_param p)
     _point *O;
     _set *s;
 
-    check_font();
+    check_font((_param)0);
     a = POPn;
     r = DEFAULT_DIST*local_size;
     if (p.addr) {
@@ -440,7 +440,7 @@ void draw_string(_param p)
 	y = O->y + r*Sin(a);
     }
     fprintf(output_file, "\\rput(%.4f,%.4f){", x, y);
-    put_font();
+    put_font((_param)0);
     fprintf(output_file, "%s}\n", POPs);
 }
 
@@ -460,7 +460,7 @@ void label_segment(void)
     x = (A->x + B->x)/2;
     y = (A->y + B->y)/2;
     fprintf(output_file, "\\pscustom");
-    put_local();
+    put_local((_param)0);
     fprintf(output_file, "{\\");
     switch (local_segment) {
 	case SIMPLE:
@@ -506,7 +506,7 @@ void label_angle(void)
     double a, b, r, s, t,x1, y1, x2, y2;
     _point *A, *B, *C;
 
-    check_color();
+    check_color((_param)0);
     C = POP(_point);
     B = POP(_point);
     A = POP(_point);
@@ -515,7 +515,7 @@ void label_angle(void)
     r = SIZE(.5);
     s = .08/scale;
     fprintf(output_file, "\\pscustom");
-    put_local();
+    put_local((_param)0);
     fprintf(output_file, "{\n");
     switch (local_angle) {
 	case SIMPLE:
@@ -581,12 +581,12 @@ void label_point(_param p)
     _symbol *s;
     _point *O;
 
-    check_font();
+    check_font((_param)0);
     a = POPn;
     r = DEFAULT_DIST*local_size;
     s = (_symbol *)p.ptr;
     O = s->content->value.point;
     fprintf(output_file, "\\rput(%.4f,%.4f){", O->x + r*Cos(a), O->y + r*Sin(a));
-    put_font();
+    put_font((_param)0);
     fprintf(output_file, "$%s$}\n", s->symbol);
 }

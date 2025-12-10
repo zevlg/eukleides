@@ -16,39 +16,39 @@
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */ 
-void create_ellipse(void);
+void create_ellipse(_param p);
 
-void create_hyperbola(void);
+void create_hyperbola(_param p);
 
-void create_parabola(void);
+void create_parabola(_param p);
 
-void conic_center(void);
+void conic_center(_param p);
 
-void conic_foci(void);
+void conic_foci(_param p);
 
-void create_conic_with_directrix(void);
+void create_conic_with_directrix(_param p);
 
-void create_conic_with_foci(void);
+void create_conic_with_foci(_param p);
 
-void translate_conic(void);
+void translate_conic(_param p);
 
-void reflect_conic(void);
+void reflect_conic(_param p);
 
-void symetric_conic(void);
+void symetric_conic(_param p);
 
-void rotate_conic(void);
+void rotate_conic(_param p);
 
-void homothetic_conic(void);
+void homothetic_conic(_param p);
 
-void major_axis(void);
+void major_axis(_param p);
 
-void minor_axis(void);
+void minor_axis(_param p);
 
-void eccentricity(void);
+void eccentricity(_param p);
 
-void conic_argument(void);
+void conic_argument(_param p);
 
-void point_on_conic_argument(void);
+void point_on_conic_argument(_param p);
 
 void parametric_ellipse(double *x, double *y, double t,
 			double x0, double y0, double a, double b,

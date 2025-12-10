@@ -30,7 +30,7 @@ void add_instr(const char* inst, int arg, void (*f)(void), _param p)
     itable.last->inst = inst;
     itable.last->arg = arg;
 #else
-void add_instr(void (*f)(void), _param p)
+void add_instr(void (*f)(_param p), _param p)
 {
 #endif
     itable.last->func = f;

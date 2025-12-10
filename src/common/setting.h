@@ -28,7 +28,7 @@ extern double min_x, min_y, max_x, max_y, scale;
 
 void set_box(_param p);
 
-void set_scale(void);
+void set_scale(_param p);
 
 
 void set_global_color(_param p);
@@ -49,9 +49,9 @@ extern double global_size;
 extern double local_size;
 
 
-void set_global_step(void);
+void set_global_step(_param p);
 
-void set_local_step(void);
+void set_local_step(_param p);
 
 extern double global_step;
 
@@ -97,9 +97,9 @@ void set_local_arrow(_param p);
 extern int local_arrow;
 
 
-void set_global_font(void);
+void set_global_font(_param p);
 
-void set_local_font(void);
+void set_local_font(_param p);
 
 extern char *global_font_desc;
 
@@ -135,6 +135,6 @@ extern int global_settings;
 
 extern int local_settings;
 
-void restore_default_settings(void);
+void restore_default_settings(_param p);
 
 void clear_local_settings(void);

@@ -64,9 +64,9 @@ void load_module(char *name, int len)
     yyin = fopen(name, "r");
     if (yyin == NULL) fatal_error(_("Unable to open module"));
     yy_switch_to_buffer(yy_create_buffer(yyin, YY_BUF_SIZE));
-    start_buffer();
+    start_buffer((_param)0);
     add_string(name, len);
-    mstack.name[mstack.index] = get_buffer();
+    mstack.name[mstack.index] = get_buffer((_param)0);
     mstack.lineno[mstack.index] = 1;
 }
 
@@ -162,19 +162,19 @@ w [\t ]+
 
 	/* Strings */
 
-\"			{ start_buffer(); BEGIN STR0; }
+\"			{ start_buffer((_param)0); BEGIN STR0; }
 
 <STR0>[^"%\n\r]*	{ add_string(yytext, yyleng); }
 <STR0>%[nrt"%]		{ add_special_char(yytext[1]); }
 <STR0>\"{n}{w}\"	{ incr_lineno(); }
 <STR0>\"		{
     BEGIN INITIAL;
-    yylval.string = get_buffer();
+    yylval.string = get_buffer((_param)0);
     return CONST_STR;
 }
 
 \$			{
-    start_buffer();
+    start_buffer((_param)0);
 #ifdef __euktopst__
     add_char('$');
 #endif
@@ -189,7 +189,7 @@ w [\t ]+
 #ifdef __euktopst__
     add_char('$');
 #endif
-    yylval.string = get_buffer();
+    yylval.string = get_buffer((_param)0);
     return CONST_STR;
 }
 
